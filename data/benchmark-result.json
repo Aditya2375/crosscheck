@@ -1,0 +1,398 @@
+{
+  "dataset": {
+    "name": "Crosscheck held-out claim set",
+    "version": "1.0",
+    "size": 32,
+    "labelled_by": "Aditya Kulkarni, 28 December 2026",
+    "note": "Each claim was written and labelled by hand before the agent was run on it. Labels are the author's judgement against public sources, not a published dataset."
+  },
+  "metrics": {
+    "per": {
+      "supported": {
+        "precision": 1,
+        "recall": 0.786,
+        "f1": 0.88,
+        "support": 14
+      },
+      "contradicted": {
+        "precision": 1,
+        "recall": 0.583,
+        "f1": 0.737,
+        "support": 12
+      },
+      "unverifiable": {
+        "precision": 0.429,
+        "recall": 1,
+        "f1": 0.6,
+        "support": 6
+      }
+    },
+    "accuracy": 0.75,
+    "macroF1": 0.739
+  },
+  "errors": [
+    {
+      "id": "b07",
+      "text": "Light travels faster than sound.",
+      "gold": "supported",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The provided text discusses the speed of sound but does not mention the speed of light to compare them.",
+      "evidence": "https://en.wikipedia.org/wiki/Speed_of_sound"
+    },
+    {
+      "id": "b12",
+      "text": "The human heart has four chambers.",
+      "gold": "supported",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The provided evidence passages do not mention the number of chambers in the human heart.",
+      "evidence": "https://en.wikipedia.org/wiki/Heart"
+    },
+    {
+      "id": "b13",
+      "text": "Mumbai is the capital of Maharashtra.",
+      "gold": "supported",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The provided text about Maharashtra does not mention Mumbai as its capital.",
+      "evidence": "https://en.wikipedia.org/wiki/Maharashtra"
+    },
+    {
+      "id": "b19",
+      "text": "Python was created by James Gosling.",
+      "gold": "contradicted",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The provided text discusses the history of programming languages and Plankalkül, but does not mention Python or James Gosling.",
+      "evidence": "https://en.wikipedia.org/wiki/History_of_programming_languages"
+    },
+    {
+      "id": "b20",
+      "text": "Jupiter is the smallest planet in the Solar System.",
+      "gold": "contradicted",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The evidence lists planets in the Solar System but does not state that Jupiter is the smallest planet.",
+      "evidence": "https://en.wikipedia.org/wiki/Outline_of_the_Solar_System"
+    },
+    {
+      "id": "b21",
+      "text": "The human heart has three chambers.",
+      "gold": "contradicted",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The evidence states that the heart is a muscular organ that pumps blood, but does not mention the number of chambers.",
+      "evidence": "https://en.wikipedia.org/wiki/Heart"
+    },
+    {
+      "id": "b22",
+      "text": "Mumbai is the capital of Karnataka.",
+      "gold": "contradicted",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The evidence mentions North Karnataka regions and districts, but is silent on whether Mumbai is the capital of Karnataka.",
+      "evidence": "https://en.wikipedia.org/wiki/North_Karnataka"
+    },
+    {
+      "id": "b26",
+      "text": "The human heart has five chambers.",
+      "gold": "contradicted",
+      "predicted": "unverifiable",
+      "confidence": 0.3,
+      "rationale": "The provided text about the heart does not mention the number of chambers.",
+      "evidence": "https://en.wikipedia.org/wiki/Heart"
+    }
+  ],
+  "rows": [
+    {
+      "id": "b01",
+      "text": "The Eiffel Tower is located in Paris.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "rationale": "The evidence states that the Eiffel Tower is located in Paris.",
+      "evidence": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+    },
+    {
+      "id": "b02",
+      "text": "Mount Everest is the highest mountain above sea level.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "rationale": "The evidence confirms that Mount Everest is the highest mountain on Earth above sea level.",
+      "evidence": "https://en.wikipedia.org/wiki/Mount_Everest"
+    },
+    {
+      "id": "b03",
+      "text": "The Indian Ocean is the third-largest ocean by area.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "rationale": "The evidence confirms the Indian Ocean is the third-largest of the world's five oceanic divisions.",
+      "evidence": "https://en.wikipedia.org/wiki/Indian_Ocean"
+    },
+    {
+      "id": "b04",
+      "text": "Bengaluru is the capital of the Indian state of Karnataka.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "rationale": "The evidence states that Bengaluru is the capital city of Karnataka.",
+      "evidence": "https://en.wikipedia.org/wiki/Karnataka_State_Police"
+    },
+    {
+      "id": "b05",
+      "text": "Python was created by Guido van Rossum.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "rationale": "The evidence confirms Guido van Rossum is the creator of the Python programming language.",
+      "evidence": "https://en.wikipedia.org/wiki/Guido_van_Rossum"
+    },
+    {
+      "id": "b06",
+      "text": "The chemical symbol for gold is Au.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "rationale": "The evidence states that the chemical symbol for gold is 'Au'.",
+      "evidence": "https://en.wikipedia.org/wiki/History_of_gold"
+    },
+    {
+      "id": "b07",
+      "text": "Light travels faster than sound.",
+      "gold": "supported",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The provided text discusses the speed of sound but does not mention the speed of light to compare them.",
+      "evidence": "https://en.wikipedia.org/wiki/Speed_of_sound"
+    },
+    {
+      "id": "b08",
+      "text": "Sundar Pichai is the chief executive officer of Alphabet.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.99,
+      "rationale": "The evidence confirms Sundar Pichai has been the CEO of Alphabet Inc. since 2019.",
+      "evidence": "https://en.wikipedia.org/wiki/Sundar_Pichai"
+    },
+    {
+      "id": "b09",
+      "text": "The Indian Institute of Science was established in 1909.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.95,
+      "rationale": "Evidence b09-e3 confirms the institute was established in 1909.",
+      "evidence": "https://en.wikipedia.org/wiki/Indian_Institute_of_Science"
+    },
+    {
+      "id": "b10",
+      "text": "New Delhi is the capital of India.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.95,
+      "rationale": "Evidence b10-e1 states that New Delhi is the capital city of India.",
+      "evidence": "https://en.wikipedia.org/wiki/New_Delhi"
+    },
+    {
+      "id": "b11",
+      "text": "Jupiter is the largest planet in the Solar System.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.95,
+      "rationale": "Evidence b11-e4 states that Jupiter is the largest in the Solar System.",
+      "evidence": "https://en.wikipedia.org/wiki/Jupiter"
+    },
+    {
+      "id": "b12",
+      "text": "The human heart has four chambers.",
+      "gold": "supported",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The provided evidence passages do not mention the number of chambers in the human heart.",
+      "evidence": "https://en.wikipedia.org/wiki/Heart"
+    },
+    {
+      "id": "b13",
+      "text": "Mumbai is the capital of Maharashtra.",
+      "gold": "supported",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The provided text about Maharashtra does not mention Mumbai as its capital.",
+      "evidence": "https://en.wikipedia.org/wiki/Maharashtra"
+    },
+    {
+      "id": "b14",
+      "text": "The Nile flows into the Mediterranean Sea.",
+      "gold": "supported",
+      "predicted": "supported",
+      "confidence": 0.95,
+      "rationale": "Evidence b14-e1 states that the Nile empties into the Mediterranean Sea.",
+      "evidence": "https://en.wikipedia.org/wiki/Nile"
+    },
+    {
+      "id": "b15",
+      "text": "The chemical symbol for gold is Ag.",
+      "gold": "contradicted",
+      "predicted": "contradicted",
+      "confidence": 0.95,
+      "rationale": "Ag is the chemical symbol for silver, while Au is for gold.",
+      "evidence": "https://en.wikipedia.org/wiki/Chemical_symbol"
+    },
+    {
+      "id": "b16",
+      "text": "The Eiffel Tower is located in Rome.",
+      "gold": "contradicted",
+      "predicted": "contradicted",
+      "confidence": 0.95,
+      "rationale": "Evidence b16-e1 shows the Eiffel Tower is in Paris, France, not Rome.",
+      "evidence": "https://en.wikipedia.org/wiki/Champ_de_Mars"
+    },
+    {
+      "id": "b17",
+      "text": "Mount Everest is the second-highest mountain above sea level.",
+      "gold": "contradicted",
+      "predicted": "contradicted",
+      "confidence": 0.99,
+      "rationale": "Evidence states that Mount Everest is the highest mountain on Earth above sea level.",
+      "evidence": "https://en.wikipedia.org/wiki/Mount_Everest"
+    },
+    {
+      "id": "b18",
+      "text": "Bengaluru is the capital of the Indian state of Tamil Nadu.",
+      "gold": "contradicted",
+      "predicted": "contradicted",
+      "confidence": 0.99,
+      "rationale": "Evidence clarifies that Bengaluru is the capital of Karnataka, not Tamil Nadu.",
+      "evidence": "https://en.wikipedia.org/wiki/Bengaluru%E2%80%93Chennai_Expressway"
+    },
+    {
+      "id": "b19",
+      "text": "Python was created by James Gosling.",
+      "gold": "contradicted",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The provided text discusses the history of programming languages and Plankalkül, but does not mention Python or James Gosling.",
+      "evidence": "https://en.wikipedia.org/wiki/History_of_programming_languages"
+    },
+    {
+      "id": "b20",
+      "text": "Jupiter is the smallest planet in the Solar System.",
+      "gold": "contradicted",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The evidence lists planets in the Solar System but does not state that Jupiter is the smallest planet.",
+      "evidence": "https://en.wikipedia.org/wiki/Outline_of_the_Solar_System"
+    },
+    {
+      "id": "b21",
+      "text": "The human heart has three chambers.",
+      "gold": "contradicted",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The evidence states that the heart is a muscular organ that pumps blood, but does not mention the number of chambers.",
+      "evidence": "https://en.wikipedia.org/wiki/Heart"
+    },
+    {
+      "id": "b22",
+      "text": "Mumbai is the capital of Karnataka.",
+      "gold": "contradicted",
+      "predicted": "unverifiable",
+      "confidence": 0.5,
+      "rationale": "The evidence mentions North Karnataka regions and districts, but is silent on whether Mumbai is the capital of Karnataka.",
+      "evidence": "https://en.wikipedia.org/wiki/North_Karnataka"
+    },
+    {
+      "id": "b23",
+      "text": "New Delhi is the capital of Pakistan.",
+      "gold": "contradicted",
+      "predicted": "contradicted",
+      "confidence": 0.99,
+      "rationale": "Evidence shows that New Delhi is the capital of India, not Pakistan.",
+      "evidence": "https://en.wikipedia.org/wiki/Delhi"
+    },
+    {
+      "id": "b24",
+      "text": "The Indian Ocean is the largest ocean by area.",
+      "gold": "contradicted",
+      "predicted": "contradicted",
+      "confidence": 0.99,
+      "rationale": "Evidence states that the Indian Ocean is the third-largest of the world's five oceanic divisions.",
+      "evidence": "https://en.wikipedia.org/wiki/Indian_Ocean"
+    },
+    {
+      "id": "b25",
+      "text": "Sundar Pichai is the chief executive officer of Microsoft.",
+      "gold": "contradicted",
+      "predicted": "contradicted",
+      "confidence": 0.95,
+      "rationale": "The evidence states that Sundar Pichai is the CEO of Google and Alphabet, not Microsoft.",
+      "evidence": "https://en.wikipedia.org/wiki/Sundar_Pichai"
+    },
+    {
+      "id": "b26",
+      "text": "The human heart has five chambers.",
+      "gold": "contradicted",
+      "predicted": "unverifiable",
+      "confidence": 0.3,
+      "rationale": "The provided text about the heart does not mention the number of chambers.",
+      "evidence": "https://en.wikipedia.org/wiki/Heart"
+    },
+    {
+      "id": "b27",
+      "text": "The 2031 Indian GDP growth rate was 7.4%.",
+      "gold": "unverifiable",
+      "predicted": "unverifiable",
+      "confidence": 0.3,
+      "rationale": "The evidence discusses general population decline and historical population growth rates, not Indian GDP growth in 2031.",
+      "evidence": "https://en.wikipedia.org/wiki/Population_decline"
+    },
+    {
+      "id": "b28",
+      "text": "This onboarding flow is the best in the Indian SaaS market.",
+      "gold": "unverifiable",
+      "predicted": "unverifiable",
+      "confidence": 0.3,
+      "rationale": "The evidence is about biological nomenclature and eponymous taxa, completely unrelated to onboarding flows.",
+      "evidence": "https://en.wikipedia.org/wiki/List_of_organisms_named_after_famous_people_(born_1950%E2%80%931974)"
+    },
+    {
+      "id": "b29",
+      "text": "The internal review meeting on 3 March 2026 lasted 45 minutes.",
+      "gold": "unverifiable",
+      "predicted": "unverifiable",
+      "confidence": 0.3,
+      "rationale": "The evidence covers the Epstein Files Transparency Act, not any internal review meeting.",
+      "evidence": "https://en.wikipedia.org/wiki/Epstein_Files_Transparency_Act"
+    },
+    {
+      "id": "b30",
+      "text": "By 2035, 60% of Indian developers will use AI agents daily.",
+      "gold": "unverifiable",
+      "predicted": "unverifiable",
+      "confidence": 0.3,
+      "rationale": "The evidence defines artificial intelligence and its applications but mentions nothing about Indian developers using AI agents by 2035.",
+      "evidence": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+    },
+    {
+      "id": "b31",
+      "text": "The company's churn fell to 2.1% last quarter.",
+      "gold": "unverifiable",
+      "predicted": "unverifiable",
+      "confidence": 0.3,
+      "rationale": "The evidence discusses Fortune Systems Corporation's history and executive churn, not corporate churn percentages.",
+      "evidence": "https://en.wikipedia.org/wiki/Fortune_Systems"
+    },
+    {
+      "id": "b32",
+      "text": "Our Bengaluru office has the fastest release process in the company.",
+      "gold": "unverifiable",
+      "predicted": "unverifiable",
+      "confidence": 0.3,
+      "rationale": "The evidence describes Bengaluru's population and geography, not its software release processes.",
+      "evidence": "https://en.wikipedia.org/wiki/Bengaluru"
+    }
+  ],
+  "ran_at": "2026-12-27T23:49:37.065Z"
+}
