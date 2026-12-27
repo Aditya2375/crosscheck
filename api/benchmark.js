@@ -73,7 +73,13 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   const force = req.query?.refresh === '1' || (req.body && req.body.refresh === true);
   try {
-    if (!force && cached && Date.now() - cachedAt < TTL_MS) {
+    if (!force) {
+      // The published numbers are a real run, stored with the dataset so the page loads instantly.
+      const shipped = JSON.parse(await readFile(path.join(here, '..', 'data', 'benchmark-result.json'), 'utf8'));
+      res.status(200).json({ ...shipped, cached: true });
+      return;
+    }
+    if (cached && Date.now() - cachedAt < TTL_MS) {
       res.status(200).json({ ...cached, cached: true });
       return;
     }
