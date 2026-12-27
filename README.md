@@ -4,8 +4,8 @@ Crosscheck reads a passage, pulls out every checkable factual claim, looks for e
 
 It is built for the moment an AI answer looks finished: instead of judging the prose, it checks the facts one at a time.
 
-**Live:** https://crosscheck-verify.vercel.app
-**Benchmark:** https://crosscheck-verify.vercel.app/benchmark
+**Live:** https://crosscheck-vzbp.onrender.com
+**Benchmark:** https://crosscheck-vzbp.onrender.com/benchmark
 
 ---
 
@@ -80,13 +80,13 @@ Last run on this deployment:
 
 | Verdict | Precision | Recall | F1 | Claims |
 |---|---|---|---|---|
-| supported | 0.917 | 0.786 | 0.846 | 14 |
-| contradicted | 1.000 | 0.750 | 0.857 | 12 |
-| unverifiable | 0.545 | 1.000 | 0.706 | 6 |
+| supported | 1.000 | 0.786 | 0.880 | 14 |
+| contradicted | 1.000 | 0.583 | 0.737 | 12 |
+| unverifiable | 0.429 | 1.000 | 0.600 | 6 |
 
-Accuracy 0.813, macro F1 0.803. Full run, including every mistake, at `/benchmark`.
+Accuracy 0.750, macro F1 0.739 on the run shipped with this repository. Runs move by a few points either way because retrieval and verdicts are live; `/benchmark` shows the stored run and can re-run it.
 
-Most errors are retrieval misses: the evidence for a claim was not in the pages fetched, so the agent answered `unverifiable` instead of guessing. One error is a genuine judgement mistake (a false claim about Mumbai being the capital of Karnataka was marked supported because the passage discussed Mumbai's role in Maharashtra without contradicting the claim directly).
+Most of the eight errors are retrieval misses: the evidence for a claim was not in the pages fetched, so the agent answered `unverifiable` instead of guessing. At least one is a genuine judgement mistake: "Mumbai is the capital of Karnataka" was marked supported because the passage discussed Mumbai's role in Maharashtra without contradicting the claim outright. The full list is on the benchmark page.
 
 ## Limits
 
