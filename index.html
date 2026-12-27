@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crosscheck — check what an answer claims</title>
+<meta name="description" content="Crosscheck reads a passage, pulls out every checkable claim, looks for evidence in public sources, and shows which claims hold, which are wrong, and which nobody can settle." />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23171717'/><path d='M8 9h11M8 16h7M8 23h5' stroke='%23f6f4ef' stroke-width='2.4'/><path d='M18 22l3 3 6-8' stroke='%23c9a227' stroke-width='2.4' fill='none'/></svg>" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="/">Crosscheck</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="/benchmark">Benchmark</a>
+      <a href="https://github.com/Aditya2375/crosscheck" rel="noopener">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <h1>Check what an answer <em>claims</em>, not how it sounds.</h1>
+    <p class="lede">
+      Paste a passage. Crosscheck splits it into single factual claims, searches public sources for evidence,
+      and reports which claims hold, which are wrong, and which nothing can settle. Wrong claims come back corrected,
+      with the source next to them.
+    </p>
+    <dl class="facts">
+      <div><dt>Evidence</dt><dd>Wikipedia, Crossref, arXiv</dd></div>
+      <div><dt>Output</dt><dd>Verdict, quote, confidence, rewrite</dd></div>
+      <div><dt>Measured</dt><dd><span id="hero-f1">0.80</span> macro F1 on 32 held-out claims</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel wrap" aria-labelledby="input-heading">
+    <div class="panel-head">
+      <h2 id="input-heading">The passage</h2>
+      <div class="samples" role="group" aria-label="Example passages">
+        <button type="button" class="chip" data-sample="0">City profile</button>
+        <button type="button" class="chip" data-sample="1">Science notes</button>
+        <button type="button" class="chip" data-sample="2">Market memo</button>
+      </div>
+    </div>
+    <label class="sr-only" for="input">Passage to check</label>
+    <textarea id="input" spellcheck="false" placeholder="Paste an AI answer, a report paragraph, a summary, or your own draft."></textarea>
+    <div class="controls">
+      <span class="count" id="count">0 characters</span>
+      <button type="button" id="run" class="primary">Check the claims</button>
+    </div>
+    <p class="fineprint">
+      Each run reads live pages from Wikipedia and resolves any DOIs, arXiv identifiers and links in the text.
+      Nothing is stored after the request.
+    </p>
+  </section>
+
+  <section id="status" class="wrap status" hidden aria-live="polite">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="status-text">Working</span>
+    <span class="elapsed" id="elapsed">0.0s</span>
+  </section>
+
+  <section id="error" class="wrap errorbox" hidden role="alert"></section>
+
+  <section id="results" class="wrap results" hidden aria-labelledby="results-heading">
+    <div class="summary" id="summary"></div>
+
+    <h2 id="results-heading" class="section-title">Claims</h2>
+    <ol class="claims" id="claims"></ol>
+
+    <div class="corrected-block">
+      <div class="corrected-head">
+        <h2 class="section-title">Corrected passage</h2>
+        <button type="button" class="ghost" id="copy">Copy</button>
+      </div>
+      <p class="corrected" id="corrected"></p>
+      <ol class="sources" id="sources"></ol>
+    </div>
+
+    <details class="method">
+      <summary>What ran, in order, and how long it took</summary>
+      <ol class="steps" id="steps"></ol>
+      <p class="fineprint" id="model-note"></p>
+    </details>
+  </section>
+
+  <section id="how" class="wrap how">
+    <h2 class="section-title">How it works</h2>
+    <ol class="pipeline">
+      <li>
+        <span class="step-num">01</span>
+        <h3>Claims, not sentences</h3>
+        <p>A language model splits the passage into single facts and quotes the exact words that carry each one. Numbers, ranks and citations are kept verbatim, and a sentence with arithmetic is always checked even if the extractor misses it.</p>
+      </li>
+      <li>
+        <span class="step-num">02</span>
+        <h3>Evidence is fetched, not remembered</h3>
+        <p>Every claim is searched against Wikipedia, and the best matching sentences are pulled out and ranked against the claim's own words and numbers. DOIs are resolved through Crossref, arXiv identifiers through arXiv, and links are requested directly.</p>
+      </li>
+      <li>
+        <span class="step-num">03</span>
+        <h3>Verdicts are argued from the evidence</h3>
+        <p>A second pass decides supported, contradicted or unverifiable for each claim, cites the passage it used, and sets a confidence. Silence in the evidence is reported as unverifiable, never as support. Arithmetic that does not compute counts as evidence against the claim.</p>
+      </li>
+      <li>
+        <span class="step-num">04</span>
+        <h3>The passage is repaired</h3>
+        <p>Wrong claims are swapped for their corrections, unverifiable ones are marked as such, and every supported claim gets a numbered source. The rewrite keeps the original structure so it can go back where it came from.</p>
+      </li>
+    </ol>
+    <p class="limits">
+      Limits, stated plainly: Wikipedia is not the whole record, so a claim missing from it is reported as unverifiable rather than false.
+      The verdicts are a model's judgement over retrieved text, and the benchmark page publishes where it gets things wrong.
+    </p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>Crosscheck · built by Aditya Kulkarni</span>
+    <span class="foot-links">
+      <a href="/benchmark">Benchmark</a>
+      <a href="https://github.com/Aditya2375/crosscheck" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

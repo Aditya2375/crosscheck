@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Benchmark — Crosscheck</title>
+<meta name="description" content="Crosscheck's measured precision, recall and F1 on 32 held-out claims, including every case it gets wrong." />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23171717'/><path d='M8 9h11M8 16h7M8 23h5' stroke='%23f6f4ef' stroke-width='2.4'/><path d='M18 22l3 3 6-8' stroke='%23c9a227' stroke-width='2.4' fill='none'/></svg>" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="/">Crosscheck</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/#how">How it works</a>
+      <a href="/benchmark">Benchmark</a>
+      <a href="https://github.com/Aditya2375/crosscheck" rel="noopener">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="bench-hero wrap">
+    <h1>What it gets right, and what it gets wrong.</h1>
+    <p class="lede">
+      Thirty-two claims, written and labelled by hand before the agent was run on them: fourteen true, twelve false,
+      six that no public source settles. Each claim goes through the same retrieval and verdict passes the live app uses.
+      Nothing here is cherry-picked; the full list of mistakes is below.
+    </p>
+    <p class="legend" id="dataset-note">Loading the dataset…</p>
+  </section>
+
+  <section class="wrap">
+    <div class="metrics" id="metrics"></div>
+    <p class="legend" id="run-note"></p>
+  </section>
+
+  <section class="wrap">
+    <h2 class="section-title" style="margin-top:36px">Per class</h2>
+    <table class="grid" id="perclass"><thead><tr><th>Verdict</th><th>Precision</th><th>Recall</th><th>F1</th><th>Claims</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section class="wrap">
+    <h2 class="section-title">Every mistake</h2>
+    <table class="grid" id="errors"><thead><tr><th>Claim</th><th>Labelled</th><th>Answered</th><th>Why</th></tr></thead><tbody></tbody></table>
+    <p class="legend">
+      Most mistakes are retrieval misses: the evidence for the claim was not in the pages fetched, so the agent said
+      unverifiable instead of guessing. That is the failure mode this design prefers, and the one being worked on.
+    </p>
+  </section>
+
+  <section class="wrap" style="margin-top:34px">
+    <button type="button" class="primary" id="rerun">Run it again, live</button>
+    <p class="fineprint">Each run re-fetches evidence and re-asks the model, so the numbers move a little between runs. The figure above is the last run on this deployment.</p>
+  </section>
+
+  <section class="wrap">
+    <h2 class="section-title">All claims</h2>
+    <table class="grid" id="rows"><thead><tr><th>Claim</th><th>Labelled</th><th>Answered</th><th>Confidence</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>Crosscheck · built by Aditya Kulkarni</span>
+    <span class="foot-links"><a href="/">Check a passage</a><a href="https://github.com/Aditya2375/crosscheck" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script src="/benchmark.js" type="module"></script>
+</body>
+</html>

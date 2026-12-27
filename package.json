@@ -1,0 +1,8 @@
+{
+  "name": "crosscheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Claim-level fact verification agent for AI answers",
+  "license": "MIT"
+}
