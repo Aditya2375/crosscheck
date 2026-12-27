@@ -1,0 +1,42 @@
+{
+  "name": "Crosscheck held-out claim set",
+  "version": "1.0",
+  "labelled_by": "Aditya Kulkarni, 28 December 2026",
+  "note": "Each claim was written and labelled by hand before the agent was run on it. Labels are the author's judgement against public sources, not a published dataset.",
+  "claims": [
+    { "id": "b01", "text": "The Eiffel Tower is located in Paris.", "gold": "supported" },
+    { "id": "b02", "text": "Mount Everest is the highest mountain above sea level.", "gold": "supported" },
+    { "id": "b03", "text": "The Indian Ocean is the third-largest ocean by area.", "gold": "supported" },
+    { "id": "b04", "text": "Bengaluru is the capital of the Indian state of Karnataka.", "gold": "supported" },
+    { "id": "b05", "text": "Python was created by Guido van Rossum.", "gold": "supported" },
+    { "id": "b06", "text": "The chemical symbol for gold is Au.", "gold": "supported" },
+    { "id": "b07", "text": "Light travels faster than sound.", "gold": "supported" },
+    { "id": "b08", "text": "Sundar Pichai is the chief executive officer of Alphabet.", "gold": "supported" },
+    { "id": "b09", "text": "The Indian Institute of Science was established in 1909.", "gold": "supported" },
+    { "id": "b10", "text": "New Delhi is the capital of India.", "gold": "supported" },
+    { "id": "b11", "text": "Jupiter is the largest planet in the Solar System.", "gold": "supported" },
+    { "id": "b12", "text": "The human heart has four chambers.", "gold": "supported" },
+    { "id": "b13", "text": "Mumbai is the capital of Maharashtra.", "gold": "supported" },
+    { "id": "b14", "text": "The Nile flows into the Mediterranean Sea.", "gold": "supported" },
+
+    { "id": "b15", "text": "The chemical symbol for gold is Ag.", "gold": "contradicted" },
+    { "id": "b16", "text": "The Eiffel Tower is located in Rome.", "gold": "contradicted" },
+    { "id": "b17", "text": "Mount Everest is the second-highest mountain above sea level.", "gold": "contradicted" },
+    { "id": "b18", "text": "Bengaluru is the capital of the Indian state of Tamil Nadu.", "gold": "contradicted" },
+    { "id": "b19", "text": "Python was created by James Gosling.", "gold": "contradicted" },
+    { "id": "b20", "text": "Jupiter is the smallest planet in the Solar System.", "gold": "contradicted" },
+    { "id": "b21", "text": "The human heart has three chambers.", "gold": "contradicted" },
+    { "id": "b22", "text": "Mumbai is the capital of Karnataka.", "gold": "contradicted" },
+    { "id": "b23", "text": "New Delhi is the capital of Pakistan.", "gold": "contradicted" },
+    { "id": "b24", "text": "The Indian Ocean is the largest ocean by area.", "gold": "contradicted" },
+    { "id": "b25", "text": "Sundar Pichai is the chief executive officer of Microsoft.", "gold": "contradicted" },
+    { "id": "b26", "text": "The human heart has five chambers.", "gold": "contradicted" },
+
+    { "id": "b27", "text": "The 2031 Indian GDP growth rate was 7.4%.", "gold": "unverifiable" },
+    { "id": "b28", "text": "This onboarding flow is the best in the Indian SaaS market.", "gold": "unverifiable" },
+    { "id": "b29", "text": "The internal review meeting on 3 March 2026 lasted 45 minutes.", "gold": "unverifiable" },
+    { "id": "b30", "text": "By 2035, 60% of Indian developers will use AI agents daily.", "gold": "unverifiable" },
+    { "id": "b31", "text": "The company's churn fell to 2.1% last quarter.", "gold": "unverifiable" },
+    { "id": "b32", "text": "Our Bengaluru office has the fastest release process in the company.", "gold": "unverifiable" }
+  ]
+}
