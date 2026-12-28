@@ -4,6 +4,7 @@ Crosscheck reads a passage, pulls out every checkable factual claim, looks for e
 
 It is built for the moment an AI answer looks finished: instead of judging the prose, it checks the facts one at a time.
 
+**Demo (1:30):** https://youtu.be/l9WsaXEzB9c
 **Live:** https://crosscheck-vzbp.onrender.com
 **Benchmark:** https://crosscheck-vzbp.onrender.com/benchmark
 
